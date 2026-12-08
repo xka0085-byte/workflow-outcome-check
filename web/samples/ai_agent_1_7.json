@@ -1,0 +1,13 @@
+{
+  "name": "AI Agent Version Sample",
+  "nodes": [
+    {
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [240, 300],
+      "parameters": {}
+    }
+  ],
+  "connections": {}
+}

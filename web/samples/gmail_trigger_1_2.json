@@ -1,0 +1,13 @@
+{
+  "name": "Gmail Trigger Version Sample",
+  "nodes": [
+    {
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300],
+      "parameters": {}
+    }
+  ],
+  "connections": {}
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Workflow Check — know what to review before upgrading n8n</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="analyzer.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span aria-hidden="true" class="brand-mark">✓</span>Workflow Check</a><span class="local-tag">Private · On your device</span></header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">BEFORE YOU UPGRADE n8n</p>
+      <h1 id="page-title">Check your workflow.<br>Know what to do next.</h1>
+      <p class="lead">Choose your exported workflow. Get a short review you can understand and share with the person who built it.</p>
+      <p class="privacy">Your workflow file never leaves this browser. No upload, no account, no tracking. Read the code if you want to check that.</p>
+    </section>
+    <section class="card" aria-labelledby="input-title">
+      <div class="section-heading"><h2 id="input-title">1. Add your workflow</h2><button id="clear" class="quiet" type="button">Start over</button></div>
+      <div id="dropzone" class="dropzone">
+        <span class="file-symbol" aria-hidden="true">↑</span>
+        <button id="choose-file" class="primary" type="button" disabled>Choose workflow file</button>
+        <input id="file-input" type="file" accept=".json,application/json" hidden>
+        <p>Or drop a .json file here. It checks automatically.</p>
+        <span class="small">Up to 5 MB · One workflow or an export bundle</span>
+      </div>
+      <p id="input-status" class="input-status" role="status">Loading checks…</p>
+      <details id="export-help" class="help">
+        <summary>Where do I find my workflow file?</summary>
+        <ol><li>Open your workflow in n8n.</li><li>Open its <strong>⋯ menu</strong> and choose <strong>Download</strong> (the label may vary by n8n version).</li><li>Come back here and choose the saved <strong>.json file</strong>.</li></ol>
+        <p>No file yet? Try a sample below. You do not need to connect your n8n account.</p>
+      </details>
+      <details id="paste-panel" class="help">
+        <summary>I have copied workflow text instead</summary>
+        <label for="workflow-input">Paste your complete workflow export</label>
+        <textarea id="workflow-input" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste here. Checks start automatically when you stop typing." aria-describedby="paste-help"></textarea>
+        <p id="paste-help" class="small">The text box clears after a successful check. Use Start over to clear the loaded workflow too.</p>
+        <button id="analyze" class="secondary" type="button" disabled>Check pasted text</button>
+      </details>
+      <details id="settings-panel" class="help">
+        <summary>Check settings · <span id="target-label">n8n 3.0.0</span></summary>
+        <label for="target">Which n8n version are you moving to?</label>
+        <select id="target" disabled aria-describedby="target-help"><option value="3.0.0">3.0.0</option><option value="3.4.x" disabled>3.4.x — no verified checks yet</option></select>
+        <p id="target-help" class="small">Use the version your team plans to install. Other versions are available only when verified checks exist.</p>
+      </details>
+      <div class="samples"><p>Just exploring? Try a sample:</p><div class="sample-buttons">
+        <button type="button" class="sample-button" data-sample="clean.json" disabled>Simple workflow</button>
+        <button type="button" class="sample-button" data-sample="ai_agent_1_7.json" disabled>Older AI Agent</button>
+        <button type="button" class="sample-button" data-sample="gmail_trigger_1_2.json" disabled>Older Gmail trigger</button>
+      </div></div>
+      <div id="error" class="error" role="alert" tabindex="-1" hidden></div>
+      <button id="reload" class="secondary" type="button" hidden>Reload checks</button>
+    </section>
+    <section id="results" aria-labelledby="results-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">YOUR NEXT STEP</p><h2 id="results-title" tabindex="-1">2. Review &amp; share</h2></div></div>
+      <p class="coverage">This is a limited file review, not a test run. Current version checks cover AI Agent, Gmail Trigger and Manual Trigger. Other nodes are marked for review.</p>
+      <div class="share-bar">
+        <div class="share-buttons"><button id="copy-md" class="primary" type="button" disabled>Copy report</button><button id="download-md" class="secondary" type="button" disabled>Download report</button></div>
+        <label class="mask-toggle"><input id="mask-credentials" type="checkbox" checked> Hide credential names and IDs in reports</label>
+        <p class="small">Reports include workflow and node names. Check these before sharing. The original file on your device is unchanged.</p>
+        <p id="share-status" role="status"></p>
+      </div>
+      <div id="batch-results"></div>
+    </section>
+    <footer><p>No account. No workflow execution. Nothing saved between visits.</p><a href="app.js">View page code</a></footer>
+    <noscript><p class="error">Turn on JavaScript to check files locally in your browser.</p></noscript>
+  </main>
+</body>
+</html>

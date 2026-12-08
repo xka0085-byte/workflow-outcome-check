@@ -1,0 +1,43 @@
+{
+  "rules_version": "2.0.0",
+  "last_updated": "2026-12-08",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/n8n-io/n8n/refs/tags/n8n@3.0.0/packages/@n8n/nodes-langchain/nodes/agents/Agent/Agent.node.ts",
+      "checked": "2026-12-08",
+      "node_type": "@n8n/n8n-nodes-langchain.agent",
+      "evidence": "Target 3.0.0 registers versions 1 through 1.9, 2 through 2.3, 3 and 3.1; defaultVersion is 3.1. Versions 1 through 1.9 map to AgentV2, which supports only the Tools Agent. Registration proves availability, not successful workflow execution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/n8n-io/n8n/n8n@3.0.0/packages/nodes-base/nodes/Google/Gmail/GmailTrigger.node.ts",
+      "checked": "2026-12-08",
+      "node_type": "n8n-nodes-base.gmailTrigger",
+      "evidence": "Target 3.0.0 registers 1, 1.1, 1.2, 1.3 and 1.4 as aliases of the same implementation. maxResults defaults to 10 with configured range 1-50; filters.includeDrafts defaults to false and is configurable. A historical 14-message default is not verified and is not a rule."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/n8n-io/n8n/n8n@3.0.0/packages/nodes-base/nodes/ManualTrigger/ManualTrigger.node.ts",
+      "checked": "2026-12-08",
+      "node_type": "n8n-nodes-base.manualTrigger",
+      "evidence": "Target 3.0.0 declares version 1. These checks do not validate connections, all parameters, credentials, or execution outcomes."
+    }
+  ],
+  "targets": {
+    "3.0.0": {
+      "known_versions": {
+        "@n8n/n8n-nodes-langchain.agent": [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 3, 3.1],
+        "n8n-nodes-base.gmailTrigger": [1, 1.1, 1.2, 1.3, 1.4],
+        "n8n-nodes-base.manualTrigger": [1]
+      },
+      "removed_types": [],
+      "removed_type_versions": {},
+      "min_type_version": {
+        "@n8n/n8n-nodes-langchain.agent": 3.1,
+        "n8n-nodes-base.gmailTrigger": 1.4
+      },
+      "behaviour_notes": {
+        "@n8n/n8n-nodes-langchain.agent": "Open this AI Agent in n8n and review its agent mode, tools and connected model before upgrading to 3.1. Versions 1-1.9 still load in n8n 3.0.0 but use the V2 implementation, which supports only Tools Agent. Test the workflow to confirm the expected output.",
+        "n8n-nodes-base.gmailTrigger": "Open this Gmail Trigger and review Max Emails per Poll and Include Drafts before upgrading to 1.4. Older versions still load but use the same implementation. The poll limit defaults to 10 and can be set from 1 to 50; drafts default to excluded, and your configured maxResults and filters.includeDrafts settings apply. Test a poll and confirm the messages you expect."
+      }
+    }
+  }
+}
