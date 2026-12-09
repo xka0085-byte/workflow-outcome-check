@@ -161,6 +161,8 @@ class DiffCoreTests(unittest.TestCase):
             self.assertTrue(source["url"].startswith("https://raw.githubusercontent.com/n8n-io/n8n/"))
             self.assertEqual(source["checked"], "2026-12-08")
         for fixture in (ROOT / "fixtures").glob("*.json"):
+            if fixture.name == "ping.json":
+                continue
             self.assertEqual(fixture.read_bytes(), (ROOT / "web/samples" / fixture.name).read_bytes())
         self.assertLessEqual(len((ROOT / "diff.py").read_text(encoding="utf-8").splitlines()), 250)
 

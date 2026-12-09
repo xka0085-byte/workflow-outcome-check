@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1:8765/hmac",
+  "secret_env": "CHECK_FIXTURE_SECRET",
+  "body": "fixtures/ping.json",
+  "header": "X-Hub-Signature-256",
+  "repeat": 2,
+  "timeout": 5,
+  "note": "Reference configuration only. Pass these values as CLI arguments. The fixture server uses the public test key local-test-key; do not use that key for a deployed service."
+}

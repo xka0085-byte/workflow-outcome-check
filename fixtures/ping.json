@@ -1,0 +1,5 @@
+{
+  "event": "workflow-check",
+  "check": "endpoint-ping",
+  "sample": true
+}

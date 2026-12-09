@@ -277,7 +277,7 @@ class BrowserAcceptanceTests(unittest.TestCase):
         sys.path.insert(0, str(ROOT))
         import diff
         rules = json.loads((ROOT / 'rules.json').read_text(encoding='utf-8'))
-        cases = [json.loads(path.read_text(encoding='utf-8')) for path in (ROOT / 'fixtures').glob('*.json')]
+        cases = [json.loads(path.read_text(encoding='utf-8')) for path in (ROOT / 'fixtures').glob('*.json') if path.name != 'ping.json']
         cases += [{'name': 'Boundary', 'nodes': [dict(self.one['nodes'][0], type='@n8n/n8n-nodes-langchain.agent', typeVersion=v)]} for v in (2, 2.0, '2.0', 3.1)]
         cases.append({'nodes': [dict(self.one['nodes'][0], type='vendor.community', retryOnFail=True)]})
         for value in cases:

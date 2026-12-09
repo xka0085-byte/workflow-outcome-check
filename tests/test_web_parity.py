@@ -82,7 +82,7 @@ class WebCliParityTests(unittest.TestCase):
         return results
 
     def test_fixtures_real_types_and_registered_versions(self):
-        cases = [{"text": path.read_text(encoding="utf-8")} for path in sorted((ROOT / "fixtures").glob("*.json"))]
+        cases = [{"text": path.read_text(encoding="utf-8")} for path in sorted((ROOT / "fixtures").glob("*.json")) if path.name != "ping.json"]
         for kind, versions in self.rules["targets"][TARGET]["known_versions"].items():
             cases.extend(case({"name": "Real node", "nodes": [node(kind, version)]}) for version in versions)
         cases.extend(case({"nodes": [node(kind, version, parameters={"maxResults": 50, "filters": {"includeDrafts": True}})]})
